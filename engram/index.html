@@ -3,9 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Engram</title>
+<title>Engram — Photographiez. Retenez.</title>
 <meta name="description" content="Engram — photographiez votre cours, retenez-le pour toujours. Flashcards IA, répétition espacée FSRS, correction sémantique.">
 <meta name="theme-color" content="#0D1411">
+<link rel="canonical" href="https://engram-flashcards.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engram">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Engram — Photographiez. Retenez.">
+<meta property="og:description" content="Une photo de votre cours devient un paquet de fiches. Engram vous dit chaque jour quoi revoir, corrige vos réponses par le sens et vous mène jusqu'à l'examen.">
+<meta property="og:url" content="https://engram-flashcards.netlify.app/">
+<meta property="og:image" content="https://engram-flashcards.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engram, le cercle des révisions : photographiez votre cours, retenez-le pour toujours.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engram — Photographiez. Retenez.">
+<meta name="twitter:description" content="Une photo de votre cours devient un paquet de fiches. Engram vous dit chaque jour quoi revoir et vous mène jusqu'à l'examen.">
+<meta name="twitter:image" content="https://engram-flashcards.netlify.app/og-image.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -479,6 +494,20 @@ button.ochip:hover{transform:translateY(-2px);border-color:var(--pen)}
 .ochip.wrong{border-color:var(--pen);background:color-mix(in srgb,var(--pen) 8%,var(--paper))}
 .ochip.placed{animation:popIn .35s var(--spring)}
 .pay-box{display:grid;gap:10px;padding:18px 20px}.pay-box p{margin:0;font-size:13.5px;line-height:1.5}
+/* Consentement avant paiement (CGV, accès immédiat, renonciation au droit de rétractation) */
+.pay-consent{display:grid;gap:8px;margin-top:18px;padding:16px 18px;border-radius:12px;border:1px solid var(--hair-2);background:var(--brass-soft)}
+.pay-consent label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.5;color:var(--text)}
+.pay-consent input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--brass-btn,var(--brass));cursor:pointer}
+.pay-consent a{color:var(--brass-text);text-underline-offset:2px}
+.pay-consent .fine{margin:0 0 0 32px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pay-consent:has(input:checked){border-color:var(--brass-text)}
+.pay-hint{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:12.5px;line-height:1.35;color:var(--muted);text-align:center}.pay-hint .i{transform:rotate(90deg);flex:none}
+body.pay-ok .pay-hint{display:none}
+.pro-legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;margin-top:22px;font-size:13px}.pro-legal a{color:var(--muted);text-underline-offset:2px}.pro-legal a:hover{color:var(--text)}
+.legal-links{display:grid;gap:12px;padding:10px 12px 16px}.legal-links nav{display:grid}
+.legal-links a{display:flex;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--hair);color:var(--text);text-decoration:none;font-size:14.5px}
+.legal-links a span{flex:1}.legal-links a .i{color:var(--brass-text)}.legal-links a:hover{background:var(--brass-soft)}
+.legal-links p{margin:0 8px;font-size:13px;line-height:1.5}
 /* Scanner par caméra */
 .scan-cam{border-style:solid}.scan-cam .i{color:#1B1407}.scan-cam small{color:rgba(27,20,7,.72)}
 html.cam-on{overflow:hidden}
@@ -8255,10 +8284,31 @@ const Pay = {
     this.busy = false;
     toast(e?.code === 'not_paid' ? t('Le paiement n\'est pas encore confirmé. Réessayez dans un instant.') : e?.code === 'bad_license' ? t('Ce code d\'abonnement n\'est pas valable.') : t('Le service de paiement ne répond pas. Réessayez dans un instant.'), 'eye');
   },
+  /** Version des CGV acceptées (la date de legal/cgv.html) et moment où la case a été cochée : envoyés à Stripe comme preuve. */
+  CGV: '2026-11-29', consent: 0,
+  consentText() { return t('J\'accepte les {cgv} et je demande l\'accès immédiat à Engram ; je reconnais perdre mon droit de rétractation.', { cgv: `<a href="legal/cgv.html" target="_blank" rel="noopener">${t('CGV')}</a>` }); },
+  consentHTML(id) {
+    return `<div class="pay-consent" id="${id}Box"><label><input type="checkbox" id="${id}" ${this.consent ? 'checked' : ''}><span>${this.consentText()}</span></label>
+      <p class="fine">${t('Prix TTC. L\'abonnement se renouvelle automatiquement ; vous l\'arrêtez à tout moment dans « Gérer mon abonnement » et il prend fin à la fin de la période payée.')}</p></div>`;
+  },
+  setConsent(on) { this.consent = on ? Date.now() : 0; document.body.classList.toggle('pay-ok', !!on); },
+  /** Sans case cochée sur la page des formules (essai lancé d'ailleurs, par exemple), une fenêtre la demande avant Stripe. */
+  ask(go) {
+    const m = Modal.open(`${mh(t('Avant le paiement'), 'Engram Pro')}<p class="muted" style="margin:0;line-height:1.55">${t('Vous allez être redirigé vers la page de paiement sécurisée de Stripe.')}</p>${this.consentHTML('payOkM')}
+      <div class="modal-f"><button class="btn btn-ghost" data-act="close">${t('Plus tard')}</button><button class="btn btn-gilt" id="payGo" ${this.consent ? '' : 'disabled'}>${icon('shield')}${t('Continuer vers le paiement')}</button></div>`);
+    const box = m.querySelector('#payOkM'), btn = m.querySelector('#payGo');
+    box.addEventListener('change', () => { this.setConsent(box.checked); btn.disabled = !box.checked; const p = $('#payOk'); if (p) { p.checked = box.checked; Pay.syncButtons(); } });
+    btn.onclick = () => { if (!this.consent) return; Modal.close(); go(); };
+  },
+  /** Les boutons de paiement de la page des formules restent grisés tant que la case n'est pas cochée. */
+  syncButtons() { $$('[data-pay-btn]').forEach(b => { b.disabled = !this.consent; b.title = this.consent ? '' : t('Cochez d\'abord la case sous les formules.'); }); },
   async checkout(plan, o = {}) {
-    if (this.busy) return; this.busy = true;
+    if (this.busy) return;
+    if (!this.consent) return this.ask(() => this.checkout(plan, o));
+    this.busy = true;
     toast(t('Ouverture de la page de paiement sécurisée…'), 'shield');
-    try { const { url } = await this.post('/checkout', { plan: plan === 'expert' ? 'elite' : 'pro', bill: Pro.bill, ref: S.profile.ref?.by || '', ...(o.trial ? { trial: true } : {}) }); location.href = url; }
+    const consent = { cgv: this.CGV, at: new Date(this.consent).toISOString(), waiver: true };
+    try { const { url } = await this.post('/checkout', { plan: plan === 'expert' ? 'elite' : 'pro', bill: Pro.bill, ref: S.profile.ref?.by || '', consent, ...(o.trial ? { trial: true } : {}) }); location.href = url; }
     catch (e) { this.fail(e); }
   },
   async claim(session) {
@@ -8922,8 +8972,8 @@ const PRO_CMP = [
 ];
 const PRO_FAQ = [
   [N_('Les assistants modifient-ils mes fiches sans me demander ?'), N_('Jamais. Ils lisent, analysent et proposent. Chaque changement attend votre accord, et un seul bouton annule tout ce qui a été appliqué.')],
-  [N_('Que se passe-t-il à la fin de l\'essai ?'), N_('Vous revenez à Découverte sans rien perdre : paquets, historique et notes restent à vous. Aucun paiement n\'est demandé pour l\'essai.')],
-  [N_('Puis-je arrêter à tout moment ?'), N_('Oui, en un clic depuis cette page. Sans engagement.')],
+  [N_('Que se passe-t-il à la fin de l\'essai ?'), N_('Vous revenez à Découverte sans rien perdre : paquets, historique et notes restent à vous. Aucun paiement n\'est demandé pour l\'essai.'), N_('Sans action de votre part, la formule Élite continue à la fin des 14 jours et la carte enregistrée est débitée au tarif affiché. Arrêtez avant la fin de l\'essai dans « Gérer mon abonnement » : rien ne sera prélevé, et vos paquets restent à vous.')],
+  [N_('Puis-je arrêter à tout moment ?'), N_('Oui, en un clic depuis cette page. Sans engagement.'), N_('Oui, sans engagement : « Gérer mon abonnement » ouvre la page sécurisée de Stripe. L\'abonnement s\'arrête à la fin de la période déjà payée, sans nouveau prélèvement.')],
   [N_('Comment offrir un mois de Pro à un ami ?'), N_('Partagez votre lien d\'invitation, ou un paquet : le lien porte votre code. Votre ami reçoit un mois de Pro sans carte bancaire, une fois. Il peut aussi entrer votre code à six caractères sur cette page.')],
   [N_('Quelle IA fait tourner Engram ?'), N_('Claude, d\'Anthropic : par votre compte Claude dans l\'app Claude, ou par le serveur Engram ailleurs. Sans IA, Engram continue de fonctionner avec ses méthodes locales.')]
 ];
@@ -8933,7 +8983,7 @@ function tierHTML(k) {
   const note = k === 'free' ? t('Pour toujours') : y ? t('soit {x} par an', { x: money(Pay.price(k, 'year')) }) : t('Sans engagement');
   const feats = (k === 'pro' ? [t('Tout Découverte, et :')] : []).concat(PRO_FEATURES[k].map(x => t(x)));
   const btn = cur && (Pro.paid || !Pay.on || k === 'free') ? `<button class="btn" disabled>${icon('check')}${t('Votre formule')}</button>`
-    : Pay.on && k !== 'free' ? `<button class="btn ${hi ? 'btn-gilt' : 'btn-brass'}" data-act="proPick" data-plan="${k}">${Pro.paid ? t('Passer à {p}', { p: Pro.name(k) }) : t('S\'abonner à {p}', { p: Pro.name(k) })}</button>`
+    : Pay.on && k !== 'free' ? `<button class="btn ${hi ? 'btn-gilt' : 'btn-brass'}" data-act="proPick" data-plan="${k}"${Pro.paid ? '' : ` data-pay-btn${Pay.consent ? '' : ' disabled'}`}>${Pro.paid ? t('Passer à {p}', { p: Pro.name(k) }) : t('S\'abonner à {p}', { p: Pro.name(k) })}</button>`
     : k === 'free' ? `<button class="btn" data-act="proPick" data-plan="free">${t('Revenir à Découverte')}</button>`
     : `<button class="btn ${hi ? 'btn-gilt' : 'btn-brass'}" data-act="proPick" data-plan="${k}">${Pro.canTrial && !Pro.on ? t('Essayer 14 jours') : t('Choisir {p}', { p: P.name })}</button>`;
   return `<article class="tier ${hi ? 'hi leather' : ''} ${cur ? 'cur' : ''} rise" data-tier="${k}">
@@ -8942,7 +8992,7 @@ function tierHTML(k) {
     <div class="price"><b class="tnum" data-price="${k}">${price}</b>${k === 'free' ? '' : `<span>${t('/ mois')}</span>`}</div>
     <div class="t-bill" data-note="${k}">${note}</div>
     <ul>${feats.map((x, i) => `<li>${k === 'pro' && i === 0 ? '<span></span>' : icon('check')}<span>${i === 0 && k !== 'free' ? `<b>${x}</b>` : x}</span></li>`).join('')}</ul>
-    ${btn}
+    ${btn}${Pay.on && !Pro.paid && k !== 'free' ? `<small class="pay-hint">${icon('arrow', 'i-sm')}${t('Cochez d\'abord la case sous les formules.')}</small>` : ''}
   </article>`;
 }
 Views.pro = () => {
@@ -8969,6 +9019,7 @@ Views.pro = () => {
       <div class="sec-h"><div><h2 class="h2">${t('Trois formules')}</h2><p>${t('Découverte reste gratuite et sans publicité. L\'abonnement paie l\'IA : chaque photo analysée, chaque correction et chaque mission a un coût.')}</p></div>
         <div class="bill ${y ? 'y' : ''}" id="bill"><span class="knob"></span><button class="${y ? '' : 'on'}" data-bill="month">${t('Mensuel')}</button><button class="${y ? 'on' : ''}" data-bill="year">${t('Annuel')} <small>${pct(PLANS.pro.y / (PLANS.pro.m * 12) - 1)}</small></button></div></div>
       <div class="tiers">${['free', 'pro', 'expert'].map(tierHTML).join('')}</div>
+      ${Pay.on && !Pro.paid ? Pay.consentHTML('payOk') : ''}
       <article class="autopilot tm-ad leather gilt-rule rise"><span class="ap-dial">${icon('users')}</span><div><b>${t('Pour une classe ou une équipe')}</b><span>${t('Des paquets partagés, la date du contrôle dans le programme de chacun et un tableau de bord pour suivre la classe. Le professeur est offert.')}</span></div><button class="btn btn-gilt" data-act="go" data-v="teams">${t('Écoles et entreprises')}${icon('arrow', 'i-sm')}</button></article>
     </section>
     ${referHTML()}
@@ -8984,7 +9035,8 @@ Views.pro = () => {
     </section>
     <section class="sec">
       <div class="sec-h"><div><h2 class="h2">${t('Questions fréquentes')}</h2></div></div>
-      <article class="panel faq rise">${PRO_FAQ.map(([q, a]) => `<details><summary>${t(q)}${icon('plus')}</summary><p>${t(a)}</p></details>`).join('')}</article>
+      <article class="panel faq rise">${PRO_FAQ.map(([q, a, paid]) => `<details><summary>${t(q)}${icon('plus')}</summary><p>${t(Pay.on && paid ? paid : a)}</p></details>`).join('')}</article>
+      <nav class="pro-legal" aria-label="${esc(t('Informations légales'))}"><a href="legal/cgv.html" target="_blank" rel="noopener">${t('Conditions générales de vente et d\'utilisation')}</a><a href="legal/confidentialite.html" target="_blank" rel="noopener">${t('Politique de confidentialité')}</a><a href="legal/mentions-legales.html" target="_blank" rel="noopener">${t('Mentions légales')}</a></nav>
     </section>
     ${payHTML()}
     ${Pro.on && !Pro.paid ? `<section class="sec"><div class="sec-h"><div><h2 class="h2">${t('Votre abonnement')}</h2><p>${esc(Pro.gift ? t('Mois de {p} offert, jusqu\'au {d}.', { p: Pro.name(), d: fmtDate(p.until, { day: 'numeric', month: 'long', year: 'numeric' }) }) : Pro.trial ? t('Essai d\'Élite jusqu\'au {d}.', { d: fmtDate(p.until, { day: 'numeric', month: 'long', year: 'numeric' }) }) : t('{p} depuis le {d}.', { p: Pro.name(), d: fmtDate(p.since, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p></div><button class="btn btn-sm btn-danger" data-act="proPick" data-plan="free">${t('Revenir à Découverte')}</button></div></section>` : ''}
@@ -8992,6 +9044,10 @@ Views.pro = () => {
 };
 Hooks.pro = () => {
   const v = $('#view'); bindCardTilt(v);
+  // Case des CGV : les boutons « S'abonner » restent grisés tant qu'elle n'est pas cochée.
+  const ok = $('#payOk');
+  ok?.addEventListener('change', () => { Pay.setConsent(ok.checked); Pay.syncButtons(); });
+  if (ok) Pay.syncButtons();
   $('#bill')?.addEventListener('click', e => {
     const b = e.target.closest('[data-bill]'); if (!b || b.dataset.bill === Pro.bill) return;
     Pro.bill = b.dataset.bill; const y = Pro.bill === 'year';
@@ -11234,7 +11290,11 @@ Views.settings = arg => {
 
     <article class="panel rise"><div class="panel-h"><h3 class="h3">${t('Raccourcis clavier')}</h3>${icon('keyboard')}</div>
       <div class="legend" style="gap:10px 22px">${[[t('Espace'), t('Retourner / valider')], ['1 2 3 4', t('Noter la fiche')], [t('A–D · V/F'), t('QCM, vrai/faux')], ['M', t('Mains libres')], ['/', t('Parler à Mentor')], [MOD + ' K', t('Commandes et recherche')], ['?', t('Tous les raccourcis')], ['E', t('Modifier')], ['T', t('Lire à voix haute')], ['Z', t('Annuler@@défaire')], [t('Échap'), t('Quitter')]].map(([k, l]) => `<span><kbd>${k}</kbd>${l}</span>`).join('')}</div>
-    </article>`;
+    </article>
+
+    <section class="sec" id="sAbout"><div class="sec-h"><div><h2 class="h2">${t('À propos')}</h2><p>Engram · ${Install.dev ? t('version de développement') : t('version {v}', { v: BUILD })}. ${t('Fait pour apprendre, pas pour faire défiler.')}</p></div></div>
+    <article class="panel rise legal-links"><nav aria-label="${esc(t('Informations légales'))}">${[['legal/mentions-legales.html', 'info', t('Mentions légales')], ['legal/cgv.html', 'file', t('Conditions générales de vente et d\'utilisation')], ['legal/confidentialite.html', 'shield', t('Politique de confidentialité')]].map(([h, ic, l]) => `<a href="${h}" target="_blank" rel="noopener">${icon(ic)}<span>${l}</span>${icon('arrow', 'i-sm')}</a>`).join('')}</nav>
+      <p class="muted">${t('Aucun traceur publicitaire, aucune revente de données. Vos paquets restent à vous : exportez-les ou supprimez votre compte à tout moment.')}</p></article></section>`;
 };
 Hooks.settings = arg => {
   const s = S.profile.settings, st = S.profile.study;
@@ -21582,6 +21642,22 @@ TR = {
   "Le serveur IA n'a pas répondu à temps : connexion lente ou coupée.": ["The AI server didn't answer in time: slow or dropped connection.","El servidor de IA no respondió a tiempo: conexión lenta o cortada.","Der KI-Server hat nicht rechtzeitig geantwortet: Verbindung langsam oder unterbrochen.","O servidor de IA não respondeu a tempo: conexão lenta ou interrompida."],
   "Impossible d'annuler : l'app a changé depuis ce message.": ["Can't undo: the app has changed since this message.","No se puede deshacer: la app ha cambiado desde este mensaje.","Rückgängig machen nicht möglich: Die App hat sich seit dieser Nachricht geändert.","Não é possível desfazer: o app mudou desde esta mensagem."],
   "Ce fichier n'est pas un CSV. Enregistrez d'abord le tableau en CSV, puis choisissez le nouveau fichier.": ["This file isn't a CSV. Save the sheet as CSV first, then choose the new file.","Este archivo no es un CSV. Guarda primero la hoja como CSV y luego elige el archivo nuevo.","Diese Datei ist keine CSV. Speichere die Tabelle zuerst als CSV und wähle dann die neue Datei aus.","Este arquivo não é um CSV. Salve primeiro a planilha em CSV e depois escolha o novo arquivo."],
+  "À propos": ["About","Acerca de","Über Engram","Sobre"],
+  "Fait pour apprendre, pas pour faire défiler.": ["Made for learning, not for scrolling.","Hecho para aprender, no para hacer scroll.","Gemacht zum Lernen, nicht zum Scrollen.","Feito para aprender, não para rolar a tela."],
+  "Informations légales": ["Legal information","Información legal","Rechtliches","Informações legais"],
+  "Mentions légales": ["Legal notice","Aviso legal","Impressum","Aviso legal"],
+  "Conditions générales de vente et d'utilisation": ["Terms of sale and use","Condiciones generales de venta y uso","Allgemeine Geschäfts- und Nutzungsbedingungen","Termos gerais de venda e uso"],
+  "Politique de confidentialité": ["Privacy policy","Política de privacidad","Datenschutzerklärung","Política de privacidade"],
+  "Aucun traceur publicitaire, aucune revente de données. Vos paquets restent à vous : exportez-les ou supprimez votre compte à tout moment.": ["No advertising trackers, no selling of data. Your decks stay yours: export them or delete your account at any time.","Ningún rastreador publicitario, ninguna venta de datos. Tus mazos siguen siendo tuyos: expórtalos o elimina tu cuenta cuando quieras.","Keine Werbe-Tracker, kein Verkauf von Daten. Deine Stapel gehören dir: Exportiere sie oder lösche dein Konto jederzeit.","Nenhum rastreador publicitário, nenhuma venda de dados. Seus baralhos continuam seus: exporte-os ou exclua sua conta quando quiser."],
+  "J'accepte les {cgv} et je demande l'accès immédiat à Engram ; je reconnais perdre mon droit de rétractation.": ["I accept the {cgv} and request immediate access to Engram; I acknowledge that I lose my right of withdrawal.","Acepto las {cgv} y solicito el acceso inmediato a Engram; reconozco que pierdo mi derecho de desistimiento.","Ich akzeptiere die {cgv} und verlange den sofortigen Zugang zu Engram; mir ist bewusst, dass ich dadurch mein Widerrufsrecht verliere.","Aceito os {cgv} e solicito o acesso imediato ao Engram; reconheço que perco meu direito de arrependimento."],
+  "CGV": ["Terms of Sale","Condiciones de venta","AGB","Termos de venda"],
+  "Prix TTC. L'abonnement se renouvelle automatiquement ; vous l'arrêtez à tout moment dans « Gérer mon abonnement » et il prend fin à la fin de la période payée.": ["Prices include VAT. The subscription renews automatically; stop it at any time in “Manage my subscription” and it ends at the end of the paid period.","Precios con IVA incluido. La suscripción se renueva automáticamente; puedes cancelarla en cualquier momento en «Gestionar mi suscripción» y termina al final del periodo pagado.","Preise inkl. MwSt. Das Abo verlängert sich automatisch; du kannst es jederzeit unter „Mein Abo verwalten“ beenden, es endet dann am Ende des bezahlten Zeitraums.","Preços com impostos incluídos. A assinatura é renovada automaticamente; cancele quando quiser em “Gerenciar minha assinatura” e ela termina no fim do período pago."],
+  "Avant le paiement": ["Before payment","Antes del pago","Vor der Zahlung","Antes do pagamento"],
+  "Continuer vers le paiement": ["Continue to payment","Continuar al pago","Weiter zur Zahlung","Continuar para o pagamento"],
+  "Cochez d'abord la case sous les formules.": ["First tick the box below the plans.","Marca primero la casilla debajo de los planes.","Setze zuerst das Häkchen unter den Tarifen.","Marque primeiro a caixa abaixo dos planos."],
+  "Vous allez être redirigé vers la page de paiement sécurisée de Stripe.": ["You'll be taken to Stripe's secure payment page.","Serás redirigido a la página de pago segura de Stripe.","Du wirst zur sicheren Zahlungsseite von Stripe weitergeleitet.","Você será levado à página de pagamento segura da Stripe."],
+  "Sans action de votre part, la formule Élite continue à la fin des 14 jours et la carte enregistrée est débitée au tarif affiché. Arrêtez avant la fin de l'essai dans « Gérer mon abonnement » : rien ne sera prélevé, et vos paquets restent à vous.": ["If you do nothing, Elite continues after the 14 days and the saved card is charged at the displayed price. Stop before the trial ends in “Manage my subscription”: nothing will be charged, and your decks stay yours.","Si no haces nada, Élite continúa al terminar los 14 días y se cobra a la tarjeta guardada el precio indicado. Cancela antes de que termine la prueba en «Gestionar mi suscripción»: no se cobrará nada y tus mazos seguirán siendo tuyos.","Wenn du nichts tust, läuft Elite nach den 14 Tagen weiter und die hinterlegte Karte wird zum angezeigten Preis belastet. Beende die Testphase vorher unter „Mein Abo verwalten“: Es wird nichts abgebucht, und deine Stapel bleiben dir.","Se você não fizer nada, o Elite continua após os 14 dias e o cartão salvo é cobrado no preço exibido. Cancele antes do fim do teste em “Gerenciar minha assinatura”: nada será cobrado e seus baralhos continuam seus."],
+  "Oui, sans engagement : « Gérer mon abonnement » ouvre la page sécurisée de Stripe. L'abonnement s'arrête à la fin de la période déjà payée, sans nouveau prélèvement.": ["Yes, no commitment: “Manage my subscription” opens Stripe's secure page. The subscription stops at the end of the period already paid, with no further charge.","Sí, sin permanencia: «Gestionar mi suscripción» abre la página segura de Stripe. La suscripción termina al final del periodo ya pagado, sin nuevos cobros.","Ja, ohne Bindung: „Mein Abo verwalten“ öffnet die sichere Seite von Stripe. Das Abo endet am Ende des bereits bezahlten Zeitraums, ohne weitere Abbuchung.","Sim, sem fidelidade: “Gerenciar minha assinatura” abre a página segura da Stripe. A assinatura termina no fim do período já pago, sem nova cobrança."],
 };
 
 /* ── Démarrage ─────────────────────────────────────────────────────── */

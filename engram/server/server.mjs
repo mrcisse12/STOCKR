@@ -106,7 +106,13 @@ const STATIC = {
   '/icons/icon-192.png': ['icons/icon-192.png', 'image/png'],
   '/icons/icon-512.png': ['icons/icon-512.png', 'image/png'],
   '/icons/maskable-512.png': ['icons/maskable-512.png', 'image/png'],
-  '/icons/apple-touch-icon.png': ['icons/apple-touch-icon.png', 'image/png']
+  '/icons/apple-touch-icon.png': ['icons/apple-touch-icon.png', 'image/png'],
+  '/og-image.png': ['og-image.png', 'image/png'],
+  // Pages légales (mentions, CGV, confidentialité) et leur feuille de style.
+  '/legal/mentions-legales.html': ['legal/mentions-legales.html', 'text/html; charset=utf-8'],
+  '/legal/cgv.html': ['legal/cgv.html', 'text/html; charset=utf-8'],
+  '/legal/confidentialite.html': ['legal/confidentialite.html', 'text/html; charset=utf-8'],
+  '/legal/legal.css': ['legal/legal.css', 'text/css; charset=utf-8']
 };
 const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'permissions-policy': 'camera=(self), microphone=(self)' };
 

@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  MODÈLES À FAIRE RELIRE — Politique de confidentialité rédigée comme modèle, pas comme avis juridique.
+  À compléter : [NOM], [ADRESSE], [E-MAIL DE CONTACT]. Elle décrit l'app telle qu'elle est codée au
+  29 novembre 2026 (aucun cookie, stockage local, comptes et synchronisation sur Netlify Blobs, IA via
+  l'API Anthropic, paiements Stripe, polices Google Fonts, reconnaissance vocale du navigateur).
+  Toute nouvelle fonction qui envoie des données ailleurs (mesure d'audience, e-mails, autre IA) doit
+  être ajoutée ici AVANT sa mise en ligne. Faire vérifier les mécanismes de transfert hors UE de chaque
+  prestataire (Data Privacy Framework ou clauses contractuelles types) au jour du lancement.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Confidentialité — Engram</title>
+<meta name="description" content="Politique de confidentialité d'Engram (RGPD) : données traitées, finalités, durées de conservation, prestataires et vos droits. Aucun traceur publicitaire.">
+<meta name="theme-color" content="#0D1411">
+<link rel="canonical" href="https://engram-flashcards.netlify.app/legal/confidentialite.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engram">
+<meta property="og:title" content="Politique de confidentialité — Engram">
+<meta property="og:description" content="Données traitées, durées, prestataires et vos droits. Aucun traceur publicitaire, aucune revente de données.">
+<meta property="og:url" content="https://engram-flashcards.netlify.app/legal/confidentialite.html">
+<meta property="og:image" content="https://engram-flashcards.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Engram, ouvrir l'app"><img src="../icons/favicon.svg" alt="" width="32" height="32">Engram</a>
+    <a class="back" href="../">← Revenir à l'app</a>
+  </header>
+  <nav class="tabs" aria-label="Informations légales">
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="cgv.html">CGV et CGU</a>
+    <a href="confidentialite.html" aria-current="page">Confidentialité</a>
+  </nav>
+
+  <main>
+    <p class="kicker">Informations légales</p>
+    <h1>Politique de confidentialité</h1>
+    <p class="lede">Ce que nous savons de vous, pourquoi, pour combien de temps — et comment tout effacer.</p>
+    <p class="meta">Dernière mise à jour : 29 novembre 2026</p>
+
+    <article class="sheet">
+      <div class="note"><b>L'essentiel.</b> Engram n'affiche pas de publicité, ne dépose <strong>aucun cookie</strong> ni traceur de mesure d'audience et ne vend aucune donnée. Sans compte, vos paquets restent sur votre appareil. Avec un compte, nous gardons le minimum pour les synchroniser, et vous pouvez tout supprimer en un geste.</div>
+
+      <nav class="toc" aria-label="Sommaire">
+        <b>Sommaire</b>
+        <ol>
+          <li><a href="#responsable">Responsable du traitement</a></li>
+          <li><a href="#donnees">Données, finalités, bases légales</a></li>
+          <li><a href="#ia">L'intelligence artificielle</a></li>
+          <li><a href="#prestataires">Prestataires et transferts</a></li>
+          <li><a href="#durees">Durées de conservation</a></li>
+          <li><a href="#cookies">Cookies et stockage local</a></li>
+          <li><a href="#droits">Vos droits</a></li>
+          <li><a href="#mineurs">Mineurs</a></li>
+          <li><a href="#securite">Sécurité</a></li>
+          <li><a href="#modifs">Modifications</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="responsable"><span class="n">01</span>Responsable du traitement</h2>
+      <p><span class="ph">[NOM]</span>, entrepreneur individuel, éditeur d'Engram, <span class="ph">[ADRESSE]</span>. Pour toute question sur vos données : <span class="ph">[E-MAIL DE CONTACT]</span>.</p>
+
+      <h2 id="donnees"><span class="n">02</span>Données, finalités, bases légales</h2>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Données</th><th>Pourquoi</th><th>Base légale (RGPD, art. 6)</th></tr></thead>
+        <tbody>
+          <tr><td>Compte : adresse e-mail, nom affiché s'il est saisi, mot de passe chiffré (haché), clés d'accès (partie publique), identifiant Google ou Apple si vous les utilisez, code de secours (haché)</td><td>Créer le compte, vous connecter, récupérer l'accès</td><td>Exécution du contrat</td></tr>
+          <tr><td>Paquets synchronisés : fiches, images, notes, progression et réglages de l'app</td><td>Retrouver vos paquets sur tous vos appareils (Pro et Élite)</td><td>Exécution du contrat</td></tr>
+          <tr><td>Contenus envoyés à l'IA : photos et textes de cours, fiches, réponses, messages à Mentor</td><td>Générer des fiches, corriger, conseiller (voir l'article 3)</td><td>Exécution du contrat</td></tr>
+          <tr><td>Abonnement : formule, dates, identifiant client Stripe, statut du paiement ; preuve d'acceptation des CGV (date, version, renonciation au droit de rétractation)</td><td>Vendre et gérer l'abonnement, facturer, prouver votre accord</td><td>Exécution du contrat ; obligations légales comptables ; intérêt légitime (preuve)</td></tr>
+          <tr><td>Adresse IP et compteurs de tentatives</td><td>Bloquer les essais de mot de passe en série et les abus</td><td>Intérêt légitime (sécurité)</td></tr>
+          <tr><td>Messages que vous nous envoyez</td><td>Vous répondre</td><td>Intérêt légitime ; exécution du contrat</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nous ne faisons ni profilage publicitaire, ni décision automatisée produisant des effets juridiques à votre égard. Vos données ne sont jamais vendues ni louées.</p>
+
+      <h2 id="ia"><span class="n">03</span>L'intelligence artificielle</h2>
+      <p>Les fonctions d'IA (scanner, génération et correction de fiches, Mentor, assistants) envoient le contenu nécessaire — par exemple la photo d'un cours ou votre réponse — à l'API d'<strong>Anthropic</strong> (modèles Claude), par notre serveur, qui ne le conserve pas. Selon ses conditions commerciales, Anthropic n'utilise pas les données reçues par son API pour entraîner ses modèles et ne les garde que pour une durée limitée (sécurité, prévention des abus).</p>
+      <p>N'envoyez pas à l'IA de données sensibles (santé, opinions…) ou concernant d'autres personnes sans nécessité. L'import d'une page web par son adresse fait télécharger cette page par notre serveur, sans transmettre vos données au site visité.</p>
+
+      <h2 id="prestataires"><span class="n">04</span>Prestataires et transferts</h2>
+      <ul>
+        <li><strong>Netlify, Inc.</strong> (États-Unis) — hébergement du site, de l'app, des comptes et des paquets synchronisés.</li>
+        <li><strong>Anthropic, PBC</strong> (États-Unis) — traitement par l'IA des contenus que vous lui soumettez.</li>
+        <li><strong>Stripe</strong> (Stripe Payments Europe, Ltd., Irlande, et ses affiliés) — paiement, factures, portail d'abonnement. Stripe est aussi responsable de ses propres traitements (lutte contre la fraude, obligations bancaires) : <a href="https://stripe.com/fr/privacy" rel="noopener">politique de Stripe</a>.</li>
+        <li><strong>Google</strong> — polices de caractères (Google Fonts, qui reçoit votre adresse IP au chargement), connexion « Continuer avec Google » si vous la choisissez, et, dans Chrome, la reconnaissance vocale du navigateur lorsque vous dictez une réponse.</li>
+        <li><strong>Apple</strong> — connexion « Continuer avec Apple » si vous la choisissez.</li>
+        <li><strong>jsDelivr</strong> — certaines bibliothèques techniques chargées à la demande (votre adresse IP lui est transmise).</li>
+      </ul>
+      <p>Certains de ces prestataires sont situés aux États-Unis. Les transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) lorsque le prestataire y adhère, ou sur les clauses contractuelles types de la Commission européenne.</p>
+
+      <h2 id="durees"><span class="n">05</span>Durées de conservation</h2>
+      <ul>
+        <li><strong>Compte et paquets synchronisés</strong> : tant que le compte existe. « Supprimer le compte », dans les Réglages, efface immédiatement le compte et la copie de vos paquets sur le serveur.</li>
+        <li><strong>Données sur votre appareil</strong> : jusqu'à ce que vous les effaciez (Réglages, ou données du site dans votre navigateur).</li>
+        <li><strong>Contenus envoyés à l'IA</strong> : pas conservés par notre serveur ; chez Anthropic, durée limitée selon ses conditions.</li>
+        <li><strong>Facturation</strong> : 10 ans (obligation comptable, article L123-22 du Code de commerce), chez Stripe et dans notre comptabilité.</li>
+        <li><strong>Preuve d'acceptation des CGV</strong> : durée de l'abonnement, puis 5 ans (prescription).</li>
+        <li><strong>Adresses IP de sécurité</strong> : quelques minutes en mémoire (fenêtre de 15 minutes) ; journaux techniques de l'hébergeur selon sa politique.</li>
+        <li><strong>Échanges avec nous</strong> : 3 ans après le dernier message.</li>
+      </ul>
+
+      <h2 id="cookies"><span class="n">06</span>Cookies et stockage local</h2>
+      <p>Engram ne dépose <strong>aucun cookie</strong>, et aucun traceur publicitaire ou de mesure d'audience. L'app enregistre vos paquets, réglages et votre session dans le stockage local de votre navigateur (localStorage, IndexedDB) et dans son cache hors ligne : c'est strictement nécessaire au service que vous demandez, ce qui ne requiert pas de consentement (article 82 de la loi Informatique et Libertés). Ces données ne quittent votre appareil que si vous synchronisez ou utilisez l'IA.</p>
+      <p>La page de paiement de Stripe, sur laquelle vous êtes redirigé, utilise ses propres cookies nécessaires au paiement et à la lutte contre la fraude.</p>
+
+      <h2 id="droits"><span class="n">07</span>Vos droits</h2>
+      <p>Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition (aux traitements fondés sur l'intérêt légitime) et de portabilité, ainsi que du droit de définir des directives sur le sort de vos données après votre décès.</p>
+      <ul>
+        <li><strong>Dans l'app</strong> : exportez vos paquets, modifiez votre compte ou supprimez-le depuis les Réglages.</li>
+        <li><strong>Par e-mail</strong> : <span class="ph">[E-MAIL DE CONTACT]</span>. Nous répondons dans un délai d'un mois.</li>
+      </ul>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <strong>CNIL</strong> (Commission nationale de l'informatique et des libertés), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 — <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr/fr/plaintes</a>.</p>
+
+      <h2 id="mineurs"><span class="n">08</span>Mineurs</h2>
+      <p>Engram est conçu pour les élèves et les étudiants, et peut être utilisé sans compte. Si vous avez moins de 15 ans, lisez cette politique avec un parent avant de créer un compte. Un abonnement payant d'un mineur demande l'accord d'un titulaire de l'autorité parentale, qui peut exercer les droits ci-dessus en son nom.</p>
+
+      <h2 id="securite"><span class="n">09</span>Sécurité</h2>
+      <p>Connexions chiffrées (HTTPS), mots de passe et codes de secours hachés, clés d'accès (passkeys) sans mot de passe, sessions signées, limitation des tentatives de connexion, clés des prestataires gardées sur le serveur et jamais dans l'app. Nous ne voyons jamais votre numéro de carte bancaire. En cas de violation de données présentant un risque, nous prévenons la CNIL et, si nécessaire, les personnes concernées.</p>
+
+      <h2 id="modifs"><span class="n">10</span>Modifications</h2>
+      <p>Nous mettrons cette politique à jour si Engram évolue. La date en haut de page indique la dernière version ; un changement important vous est annoncé dans l'app.</p>
+
+      <details class="en">
+        <summary>In English (summary)</summary>
+        <p>Engram shows no ads, sets no cookies and uses no analytics or advertising trackers. Without an account, your decks stay on your device. With an account we store your e‑mail, hashed credentials and synced decks (hosted by Netlify) until you delete the account in Settings. AI features send the needed content to Anthropic's API; payments are handled by Stripe; fonts come from Google Fonts. You can access, export, correct or erase your data, and complain to the French data protection authority (CNIL). Contact: <span class="ph">[E-MAIL DE CONTACT]</span>. The French version prevails.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>Engram · Fait pour apprendre, pas pour faire défiler.</span>
+    <nav aria-label="Liens"><a href="../">L'app</a><a href="../decouvrir/">Découvrir Engram</a><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a></nav>
+  </footer>
+</div>
+</body>
+</html>

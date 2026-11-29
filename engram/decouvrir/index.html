@@ -9,6 +9,17 @@
 <meta property="og:title" content="Engram — Photographiez. Retenez.">
 <meta property="og:description" content="Une photo de votre cours devient un paquet de fiches. Engram vous dit chaque jour quoi revoir et vous mène jusqu'à l'examen.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Engram">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://engram-flashcards.netlify.app/">
+<meta property="og:image" content="https://engram-flashcards.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engram, le cercle des révisions : photographiez votre cours, retenez-le pour toujours.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engram — Photographiez. Retenez.">
+<meta name="twitter:description" content="Une photo de votre cours devient un paquet de fiches. Engram vous dit chaque jour quoi revoir et vous mène jusqu'à l'examen.">
+<meta name="twitter:image" content="https://engram-flashcards.netlify.app/og-image.png">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +297,8 @@ section{padding:clamp(64px,9vw,128px) 0}
 .foot a:hover{color:var(--text)}
 .foot .brand span{font-size:20px}
 .foot .brand img{width:26px;height:26px;border-radius:7px}
+.foot nav.legal{flex-basis:100%;gap:6px 18px;padding-top:14px;border-top:1px solid var(--hair);font-size:13px}
+.foot nav.legal a{color:var(--muted)}
 
 /* Apparitions au défilement */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -462,10 +475,10 @@ section{padding:clamp(64px,9vw,128px) 0}
           <a class="btn btn-gilt" href="../" data-app="pro" data-i="t1.c">Essayer 14 jours</a>
         </article>
         <article class="tier rv d2">
-          <h3>Pro Expert</h3><div class="sub" data-i="t2.s">Le modèle d'IA le plus puissant, pour les concours et les longues études.</div>
+          <h3 data-i="t2.h">Élite</h3><div class="sub" data-i="t2.s">Le modèle d'IA le plus puissant, pour les concours et les longues études.</div>
           <div class="price"><b data-price="expert"></b><span data-i="per">/ mois</span></div><div class="note" data-note="expert"></div>
           <ul><li><svg class="i"><use href="#i-check"/></svg><span data-i="t2.1">Tout Pro</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-i="t2.2">Mentor et assistants avec le modèle le plus puissant</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-i="t2.3">Des plans et des raisonnements plus poussés pour les concours</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-i="t2.4">Les assistants relisent jusqu'à 150 fiches par mission</span></li></ul>
-          <a class="btn btn-brass" href="../" data-app="pro" data-i="t2.c">Choisir Pro Expert</a>
+          <a class="btn btn-brass" href="../" data-app="pro" data-i="t2.c">Choisir Élite</a>
         </article>
       </div>
       <div class="teams rv">
@@ -520,6 +533,7 @@ section{padding:clamp(64px,9vw,128px) 0}
     <a class="brand" href="#main" aria-label="Engram"><img src="../icons/favicon.svg" alt="" width="26" height="26"><span>Engram</span></a>
     <nav aria-label="Liens" data-ia="foot.nav"><a href="../" data-app data-i="foot.app">Ouvrir l'app</a><a href="#pricing" data-i="nav.price">Tarifs</a><a href="#faq" data-i="nav.faq">Questions</a></nav>
     <span data-i="foot.tag">Fait pour apprendre, pas pour faire défiler.</span>
+    <nav class="legal" aria-label="Informations légales" data-ia="foot.legal"><a href="../legal/mentions-legales.html" data-i="foot.ml">Mentions légales</a><a href="../legal/cgv.html" data-i="foot.cgv">CGV</a><a href="../legal/confidentialite.html" data-i="foot.priv">Confidentialité</a></nav>
   </div>
 </footer>
 
@@ -555,7 +569,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       'pr.k': 'Pricing', 'pr.h': 'Free to study. <em>Pro to go further.</em>', 'pr.p': 'Discovery stays free and ad-free. The subscription pays for the AI: every photo analysed, every grading and every mission has a cost.', 'pr.bill': 'Billing', 'pr.m': 'Monthly', 'pr.y': 'Yearly', per: '/ month',
       't0.h': 'Discovery', 't0.s': 'To study every day and try the AI.', 't0.n': 'Forever', 't0.1': 'Unlimited cards, FSRS, 5 languages', 't0.2': '3 course scans a month', 't0.3': '30 AI gradings a day', 't0.4': 'Mentor: 20 messages a month', 't0.5': 'Anki import and export', 't0.c': 'Start',
       't1.tag': 'Recommended', 't1.s': 'Unlimited scans, grading and assistants.', 't1.1': 'Unlimited scans: photos, PDFs, pen notes', 't1.2': 'AI grading of every answer', 't1.3': 'Unlimited Mentor', 't1.4': 'The six assistants, unlimited', 't1.5': 'Autopilot: the morning note, the Monday review', 't1.c': 'Try 14 days',
-      't2.s': 'The most powerful AI model, for competitive exams and long studies.', 't2.1': 'Everything in Pro', 't2.2': 'Mentor and assistants with the most powerful model', 't2.3': 'Deeper plans and reasoning for competitive exams', 't2.4': 'Assistants review up to 150 cards per mission', 't2.c': 'Choose Pro Expert',
+      't2.s': 'The most powerful AI model, for competitive exams and long studies.', 't2.1': 'Everything in Pro', 't2.2': 'Mentor and assistants with the most powerful model', 't2.3': 'Deeper plans and reasoning for competitive exams', 't2.4': 'Assistants review up to 150 cards per mission', 't2.h': 'Elite', 't2.c': 'Choose Elite',
       'note.y': 'that is {x} a year', 'note.m': 'No commitment',
       'tm.h': 'Schools and companies', 'tm.p': 'A class or team kit, the test date in everyone\'s plan, a dashboard. The teacher is free, and the price drops as seats go up.', 'tm.c': 'See the offer',
       'pr.note': 'Prices in euros, tax included. No commitment: stop in one click, and your cards stay yours.',
@@ -568,7 +582,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       q5: 'What happens when the trial ends?', r5: 'You go back to Discovery without losing anything: decks, history and notes stay yours. The trial asks for no payment.',
       q6: 'Does Engram work for a class?', r6: 'Yes. The teacher sends a kit: the decks and the test date land in each student\'s plan, and update without touching their progress.',
       'end.k': 'Engram', 'end.h': 'Your next exam starts with a photo.', 'end.p': 'Free, no account, on your phone, your iPad and your computer.',
-      'foot.app': 'Open the app', 'foot.tag': 'Made for learning, not for scrolling.', 'foot.nav': 'Links'
+      'foot.app': 'Open the app', 'foot.tag': 'Made for learning, not for scrolling.', 'foot.nav': 'Links', 'foot.legal': 'Legal information', 'foot.ml': 'Legal notice', 'foot.cgv': 'Terms of sale', 'foot.priv': 'Privacy'
     },
     es: {
       'meta.title': 'Engram — Fotografía. Retén.', 'meta.desc': 'Una foto de tu apunte se convierte en un mazo de tarjetas. Engram te dice cada día qué repasar, corrige tus respuestas por el sentido y te lleva hasta el examen.',
@@ -595,7 +609,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       'pr.k': 'Precios', 'pr.h': 'Gratis para repasar. <em>Pro para ir más lejos.</em>', 'pr.p': 'Descubrimiento sigue gratis y sin publicidad. La suscripción paga la IA: cada foto analizada, cada corrección y cada misión tiene un coste.', 'pr.bill': 'Facturación', 'pr.m': 'Mensual', 'pr.y': 'Anual', per: '/ mes',
       't0.h': 'Descubrimiento', 't0.s': 'Para repasar cada día y probar la IA.', 't0.n': 'Para siempre', 't0.1': 'Tarjetas ilimitadas, FSRS, 5 idiomas', 't0.2': '3 escaneos al mes', 't0.3': '30 correcciones IA al día', 't0.4': 'Mentor: 20 mensajes al mes', 't0.5': 'Importar y exportar Anki', 't0.c': 'Empezar',
       't1.tag': 'Recomendado', 't1.s': 'Escaneos, correcciones y asistentes sin límite.', 't1.1': 'Escaneos ilimitados: fotos, PDF, notas con lápiz', 't1.2': 'Corrección IA de cada respuesta', 't1.3': 'Mentor sin límite', 't1.4': 'Los seis asistentes, sin límite', 't1.5': 'Piloto automático: la nota de la mañana, el balance del lunes', 't1.c': 'Probar 14 días',
-      't2.s': 'El modelo de IA más potente, para oposiciones y estudios largos.', 't2.1': 'Todo Pro', 't2.2': 'Mentor y asistentes con el modelo más potente', 't2.3': 'Planes y razonamientos más profundos para oposiciones', 't2.4': 'Los asistentes revisan hasta 150 tarjetas por misión', 't2.c': 'Elegir Pro Expert',
+      't2.s': 'El modelo de IA más potente, para oposiciones y estudios largos.', 't2.1': 'Todo Pro', 't2.2': 'Mentor y asistentes con el modelo más potente', 't2.3': 'Planes y razonamientos más profundos para oposiciones', 't2.4': 'Los asistentes revisan hasta 150 tarjetas por misión', 't2.h': 'Élite', 't2.c': 'Elegir Élite',
       'note.y': 'es decir, {x} al año', 'note.m': 'Sin compromiso',
       'tm.h': 'Escuelas y empresas', 'tm.p': 'Un kit de clase o de equipo, la fecha del examen en el plan de cada uno, un panel de seguimiento. El profesor es gratis, y el precio baja con el número de plazas.', 'tm.c': 'Ver la oferta',
       'pr.note': 'Precios en euros, IVA incluido. Sin compromiso: lo dejas en un clic, y tus tarjetas siguen siendo tuyas.',
@@ -608,7 +622,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       q5: '¿Qué pasa al final de la prueba?', r5: 'Vuelves a Descubrimiento sin perder nada: mazos, historial y notas siguen siendo tuyos. La prueba no pide ningún pago.',
       q6: '¿Engram sirve para una clase?', r6: 'Sí. El profesor envía un kit: los mazos y la fecha del examen llegan al plan de cada alumno, y se actualizan sin tocar su progreso.',
       'end.k': 'Engram', 'end.h': 'Tu próximo examen empieza con una foto.', 'end.p': 'Gratis, sin cuenta, en tu móvil, tu iPad y tu ordenador.',
-      'foot.app': 'Abrir la app', 'foot.tag': 'Hecho para aprender, no para hacer scroll.', 'foot.nav': 'Enlaces'
+      'foot.app': 'Abrir la app', 'foot.tag': 'Hecho para aprender, no para hacer scroll.', 'foot.nav': 'Enlaces', 'foot.legal': 'Información legal', 'foot.ml': 'Aviso legal', 'foot.cgv': 'Condiciones de venta', 'foot.priv': 'Privacidad'
     },
     de: {
       'meta.title': 'Engram — Fotografieren. Behalten.', 'meta.desc': 'Aus einem Foto deiner Notizen wird ein Kartenstapel. Engram sagt dir jeden Tag, was du wiederholen sollst, bewertet deine Antworten nach dem Sinn und begleitet dich bis zur Prüfung.',
@@ -635,7 +649,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       'pr.k': 'Preise', 'pr.h': 'Gratis zum Lernen. <em>Pro für mehr.</em>', 'pr.p': 'Entdecken bleibt kostenlos und werbefrei. Das Abo bezahlt die KI: Jedes analysierte Foto, jede Bewertung und jede Mission kostet etwas.', 'pr.bill': 'Abrechnung', 'pr.m': 'Monatlich', 'pr.y': 'Jährlich', per: '/ Monat',
       't0.h': 'Entdecken', 't0.s': 'Um jeden Tag zu lernen und die KI auszuprobieren.', 't0.n': 'Für immer', 't0.1': 'Unbegrenzte Karten, FSRS, 5 Sprachen', 't0.2': '3 Kurs-Scans im Monat', 't0.3': '30 KI-Bewertungen am Tag', 't0.4': 'Mentor: 20 Nachrichten im Monat', 't0.5': 'Anki-Import und -Export', 't0.c': 'Starten',
       't1.tag': 'Empfohlen', 't1.s': 'Scans, Bewertungen und Assistenten ohne Grenzen.', 't1.1': 'Unbegrenzte Scans: Fotos, PDFs, Stiftnotizen', 't1.2': 'KI-Bewertung jeder Antwort', 't1.3': 'Mentor unbegrenzt', 't1.4': 'Die sechs Assistenten, unbegrenzt', 't1.5': 'Autopilot: die Morgennotiz, der Montagsrückblick', 't1.c': '14 Tage testen',
-      't2.s': 'Das stärkste KI-Modell, für Auswahlprüfungen und lange Studien.', 't2.1': 'Alles aus Pro', 't2.2': 'Mentor und Assistenten mit dem stärksten Modell', 't2.3': 'Tiefere Pläne und Überlegungen für Auswahlprüfungen', 't2.4': 'Die Assistenten prüfen bis zu 150 Karten pro Mission', 't2.c': 'Pro Expert wählen',
+      't2.s': 'Das stärkste KI-Modell, für Auswahlprüfungen und lange Studien.', 't2.1': 'Alles aus Pro', 't2.2': 'Mentor und Assistenten mit dem stärksten Modell', 't2.3': 'Tiefere Pläne und Überlegungen für Auswahlprüfungen', 't2.4': 'Die Assistenten prüfen bis zu 150 Karten pro Mission', 't2.h': 'Elite', 't2.c': 'Elite wählen',
       'note.y': 'also {x} im Jahr', 'note.m': 'Ohne Bindung',
       'tm.h': 'Schulen und Unternehmen', 'tm.p': 'Ein Kit für Klasse oder Team, das Prüfungsdatum im Plan jedes Einzelnen, ein Dashboard. Die Lehrkraft ist gratis, und der Preis sinkt mit der Zahl der Plätze.', 'tm.c': 'Angebot ansehen',
       'pr.note': 'Preise in Euro inkl. MwSt. Ohne Bindung: Du kündigst mit einem Klick, und deine Karten bleiben deine.',
@@ -648,7 +662,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       q5: 'Was passiert am Ende des Tests?', r5: 'Du kehrst zu Entdecken zurück, ohne etwas zu verlieren: Stapel, Verlauf und Notizen bleiben deine. Der Test verlangt keine Zahlung.',
       q6: 'Funktioniert Engram für eine Klasse?', r6: 'Ja. Die Lehrkraft schickt ein Kit: Die Stapel und das Prüfungsdatum landen im Plan jedes Schülers und aktualisieren sich, ohne den Fortschritt anzutasten.',
       'end.k': 'Engram', 'end.h': 'Deine nächste Prüfung beginnt mit einem Foto.', 'end.p': 'Kostenlos, ohne Konto, auf deinem Handy, deinem iPad und deinem Computer.',
-      'foot.app': 'App öffnen', 'foot.tag': 'Gemacht zum Lernen, nicht zum Scrollen.', 'foot.nav': 'Links'
+      'foot.app': 'App öffnen', 'foot.tag': 'Gemacht zum Lernen, nicht zum Scrollen.', 'foot.nav': 'Links', 'foot.legal': 'Rechtliches', 'foot.ml': 'Impressum', 'foot.cgv': 'AGB', 'foot.priv': 'Datenschutz'
     },
     pt: {
       'meta.title': 'Engram — Fotografe. Memorize.', 'meta.desc': 'Uma foto da sua matéria vira um baralho de cartões. O Engram diz todo dia o que revisar, corrige suas respostas pelo sentido e leva você até a prova.',
@@ -675,7 +689,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       'pr.k': 'Preços', 'pr.h': 'Grátis para revisar. <em>Pro para ir além.</em>', 'pr.p': 'O Descoberta continua grátis e sem anúncios. A assinatura paga a IA: cada foto analisada, cada correção e cada missão tem um custo.', 'pr.bill': 'Cobrança', 'pr.m': 'Mensal', 'pr.y': 'Anual', per: '/ mês',
       't0.h': 'Descoberta', 't0.s': 'Para revisar todo dia e experimentar a IA.', 't0.n': 'Para sempre', 't0.1': 'Cartões ilimitados, FSRS, 5 idiomas', 't0.2': '3 escaneamentos por mês', 't0.3': '30 correções de IA por dia', 't0.4': 'Mentor: 20 mensagens por mês', 't0.5': 'Importar e exportar Anki', 't0.c': 'Começar',
       't1.tag': 'Recomendado', 't1.s': 'Escaneamentos, correções e assistentes sem limite.', 't1.1': 'Escaneamentos ilimitados: fotos, PDF, notas com caneta', 't1.2': 'Correção de IA de cada resposta', 't1.3': 'Mentor sem limite', 't1.4': 'Os seis assistentes, sem limite', 't1.5': 'Piloto automático: a nota da manhã, o balanço de segunda', 't1.c': 'Testar 14 dias',
-      't2.s': 'O modelo de IA mais poderoso, para concursos e estudos longos.', 't2.1': 'Tudo do Pro', 't2.2': 'Mentor e assistentes com o modelo mais poderoso', 't2.3': 'Planos e raciocínios mais profundos para concursos', 't2.4': 'Os assistentes revisam até 150 cartões por missão', 't2.c': 'Escolher Pro Expert',
+      't2.s': 'O modelo de IA mais poderoso, para concursos e estudos longos.', 't2.1': 'Tudo do Pro', 't2.2': 'Mentor e assistentes com o modelo mais poderoso', 't2.3': 'Planos e raciocínios mais profundos para concursos', 't2.4': 'Os assistentes revisam até 150 cartões por missão', 't2.h': 'Elite', 't2.c': 'Escolher Elite',
       'note.y': 'ou seja, {x} por ano', 'note.m': 'Sem compromisso',
       'tm.h': 'Escolas e empresas', 'tm.p': 'Um kit de turma ou de equipe, a data da prova no plano de cada um, um painel de acompanhamento. O professor é grátis, e o preço cai com o número de vagas.', 'tm.c': 'Ver a oferta',
       'pr.note': 'Preços em euros, impostos incluídos. Sem compromisso: você cancela em um clique, e seus cartões continuam seus.',
@@ -688,7 +702,7 @@ section{padding:clamp(64px,9vw,128px) 0}
       q5: 'O que acontece no fim do teste?', r5: 'Você volta ao Descoberta sem perder nada: baralhos, histórico e notas continuam seus. O teste não pede nenhum pagamento.',
       q6: 'O Engram serve para uma turma?', r6: 'Sim. O professor envia um kit: os baralhos e a data da prova chegam ao plano de cada aluno, e se atualizam sem mexer no progresso deles.',
       'end.k': 'Engram', 'end.h': 'Sua próxima prova começa com uma foto.', 'end.p': 'Grátis, sem conta, no seu celular, no seu iPad e no seu computador.',
-      'foot.app': 'Abrir o app', 'foot.tag': 'Feito para aprender, não para rolar a tela.', 'foot.nav': 'Links'
+      'foot.app': 'Abrir o app', 'foot.tag': 'Feito para aprender, não para rolar a tela.', 'foot.nav': 'Links', 'foot.legal': 'Informações legais', 'foot.ml': 'Aviso legal', 'foot.cgv': 'Termos de venda', 'foot.priv': 'Privacidade'
     }
   };
   // Le français est dans la page : on le relit tel quel.
