@@ -9,7 +9,8 @@
 // au retour, et /api/account/me redonne un code neuf sur chaque appareil. Sans compte, on recopie le code.
 //
 //   GET  /api/pay/config   → { enabled, mode, prices: { pro: { month, year }, elite: { month, year } } }
-//   POST /api/pay/checkout ← { plan, bill, email?, ref?, trial? }  → { url }  (page de paiement Stripe ; trial : essai d'Élite)
+//   POST /api/pay/checkout ← { plan, bill, email?, ref?, trial?, consent? }  → { url }  (page de paiement Stripe ; trial : essai d'Élite ;
+//        consent : { cgv, at, waiver } — CGV acceptées et renonciation au droit de rétractation, gardées dans les métadonnées Stripe)
 //   POST /api/pay/claim    ← { session }                   → { license, plan, bill, until, email }
 //   POST /api/pay/status   ← { license }                   → { license, plan, until, ends } ou { plan: 'free', reason }
 //   POST /api/pay/portal   ← { license }                   → { url }  (portail client Stripe)
@@ -27,6 +28,15 @@
 import crypto from 'node:crypto';
 
 export const PLAN_KEYS = ['pro', 'elite'];
+
+/** Consentement donné dans l'app avant le paiement (case des CGV : accès immédiat demandé, renonciation au droit de rétractation,
+ *  art. L221-28 13° du Code de la consommation). Rangé dans les métadonnées de la session et de l'abonnement comme preuve ;
+ *  rien si l'app ne l'envoie pas (anciennes versions). */
+export function consentMeta(c) {
+  if (!c || typeof c !== 'object' || c.waiver !== true) return {};
+  const at = Date.parse(c.at), cgv = String(c.cgv || '').replace(/[^\w.-]/g, '').slice(0, 32);
+  return { cgv_version: cgv || 'inconnue', cgv_accepted_at: Number.isFinite(at) ? new Date(at).toISOString() : '', withdrawal_waiver: 'oui', consent_received_at: new Date().toISOString() };
+}
 const BILLS = ['month', 'year'];
 export const GRACE = 3 * 864e5; // trois jours de marge après la fin de période (paiement en cours de relance)
 const OK_STATUS = new Set(['active', 'trialing', 'past_due']);
@@ -226,6 +236,7 @@ export function createPay(env = process.env, { fetchImpl = fetch, accounts = nul
           // en cours (le relais IA donne le niveau d'Élite). Carte demandée, rien n'est prélevé avant la fin de l'essai ;
           // sans carte enregistrée à la fin, l'abonnement s'arrête. Un compte qui a déjà été client n'y a plus droit.
           const trial = b.trial === true && plan === 'elite' && !user?.stripe?.customer;
+          const consent = consentMeta(b.consent);
           const params = {
             mode: 'subscription',
             line_items: [{ price: price.id, quantity: 1 }],
@@ -237,8 +248,8 @@ export function createPay(env = process.env, { fetchImpl = fetch, accounts = nul
             customer_email: user?.stripe?.customer ? '' : user?.email || (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || '') ? b.email : ''),
             client_reference_id: user ? user.id : ref,
             locale: 'auto',
-            metadata: { app: 'engram', plan, bill, uid: user?.id || '', ref: user ? ref : '' },
-            subscription_data: { metadata: { app: 'engram', plan, bill, uid: user?.id || '' }, ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: 'cancel' } } } : {}) },
+            metadata: { app: 'engram', plan, bill, uid: user?.id || '', ref: user ? ref : '', ...consent },
+            subscription_data: { metadata: { app: 'engram', plan, bill, uid: user?.id || '', ...consent }, ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: 'cancel' } } } : {}) },
             ...(trial ? { payment_method_collection: 'always' } : {}),
             ...(env.STRIPE_TAX === 'on' ? { automatic_tax: { enabled: 'true' } } : {})
           };

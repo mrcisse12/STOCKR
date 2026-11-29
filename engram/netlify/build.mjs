@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
-const files = ['index.html', 'dossier.html', 'decouvrir', 'manifest.webmanifest', 'sw.js', 'icons'];
+const files = ['index.html', 'dossier.html', 'decouvrir', 'legal', 'og-image.png', 'manifest.webmanifest', 'sw.js', 'icons'];
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
@@ -23,5 +23,13 @@ fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace("const BUILD = '__B
 const site = (process.env.URL || '').replace(/\/+$/, '');
 if (/^https:\/\/[^\s'"<>]+$/.test(site)) {
   fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace("const SITE = '__SITE__';", `const SITE = '${site}';`));
+}
+// Aperçus de partage (og:url, og:image, canonical) : écrits pour l'adresse Netlify ; avec un domaine à vous, ils suivent tout seuls.
+const HOME = 'https://engram-flashcards.netlify.app';
+if (/^https:\/\/[^\s'"<>]+$/.test(site) && site !== HOME) {
+  for (const f of ['index.html', 'decouvrir/index.html', 'legal/mentions-legales.html', 'legal/cgv.html', 'legal/confidentialite.html']) {
+    const p = path.join(out, f);
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll(HOME + '/', site + '/'));
+  }
 }
 console.log('Engram → _site/ :', files.join(', '), '· version', build, site ? '· ' + site : '');

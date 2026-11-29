@@ -107,6 +107,21 @@ Coûts : environ 0,002 $ par correction, 0,06 $ par page scannée, 0,04 $ par me
 
 Obtenir la clé : créez un compte sur [platform.claude.com](https://platform.claude.com/), ajoutez une carte et une limite de dépense dans **Settings → Billing**, puis **Settings → API keys → Create key** (la clé commence par `sk-ant-` et ne s'affiche qu'une fois). Si la clé manque ou si le budget du mois est atteint, l'app le dit clairement au lieu d'un simple « connexion interrompue ».
 
+## Lancement (ventes réelles)
+
+À faire dans l'ordre, le jour où les ventes s'ouvrent (compte Stripe à votre nom, entreprise immatriculée).
+
+1. **Pages légales** : dans `legal/` (mentions légales, CGV-CGU, confidentialité), remplacez chaque champ surligné entre crochets : `[NOM]`, `[ADRESSE]`, `[SIRET]`, `[E-MAIL DE CONTACT]`, `[TÉLÉPHONE]`, `[MENTION TVA]`, `[MÉDIATEUR]`. Une recherche de `[` dans `legal/` ne doit plus rien trouver. Faites relire les trois pages (voir la note en commentaire en tête de chacune). Si les CGV changent, changez leur date de version **et** `Pay.CGV` dans `index.html` (elle part dans les métadonnées Stripe avec le consentement).
+2. **Médiateur de la consommation** : adhérez à un médiateur agréé (liste sur economie.gouv.fr, rubrique médiation de la consommation) et indiquez son nom, son adresse et son site à la place de `[MÉDIATEUR]`.
+3. **Stripe en mode réel** : activez le compte (identité, IBAN), puis **Paramètres → Informations publiques** : nom d'entreprise public « Engram », e-mail et site d'assistance, et **libellé de relevé bancaire** (statement descriptor) `ENGRAM` (ou `ENGRAM.APP`), pour que l'élève reconnaisse le prélèvement.
+4. **E-mails Stripe** : **Paramètres → E-mails clients** : activez les reçus de paiement et de remboursement, et les rappels avant le renouvellement d'un abonnement annuel (les CGV le promettent, article L215-1). Dans **Factures → Pied de page par défaut**, ajoutez : « Accès immédiat demandé ; renonciation au droit de rétractation acceptée (CGV, art. 8). » : c'est la confirmation sur support durable que demande l'article L221-28 13°.
+5. **Clé réelle** : Netlify → **Environment variables** : remplacez `STRIPE_SECRET_KEY` (`sk_test_…`) par votre clé **`sk_live_…`**, puis **Deploys → Trigger deploy**. Au premier passage sur la page Pro, le serveur crée les produits, les prix et le portail dans le compte réel. Les codes d'abonnement de test cessent de marcher (normal).
+6. **TVA** : en franchise en base, `[MENTION TVA]` = « TVA non applicable, art. 293 B du CGI ». Au-delà des seuils, ou pour les clients des autres pays de l'UE au-delà de 10 000 € par an, activez Stripe Tax et `STRIPE_TAX=on`.
+7. **Connexion Google** (facultatif) : `GOOGLE_CLIENT_ID` sur Netlify, avec l'adresse du site en origine JavaScript autorisée.
+8. **Domaine à vous** (facultatif) : ajoutez-le dans Netlify → **Domain management**, puis mettez à jour `ENGRAM_RP_ID` (le domaine nu, ex. `engram.fr`), `ENGRAM_SITE_URL` (`https://engram.fr`), l'origine autorisée de `GOOGLE_CLIENT_ID`, et l'adresse dans les pages légales. `og:url`, `og:image` et les liens canoniques suivent seuls au déploiement (`netlify/build.mjs`) ; les clés d'accès déjà créées restent liées à l'ancien domaine.
+9. **Achat réel de contrôle** : avec votre propre carte, abonnez-vous à Pro mensuel depuis le site en ligne (la case des CGV doit bloquer le bouton tant qu'elle n'est pas cochée). Vérifiez : retour dans l'app en Pro, reçu Stripe reçu, métadonnées `cgv_version`, `cgv_accepted_at` et `withdrawal_waiver` sur la session et l'abonnement (Stripe → Paiements → le paiement → Métadonnées), « Gérer mon abonnement » qui ouvre le portail. Puis **remboursez** le paiement et **annulez** l'abonnement dans Stripe.
+10. **Partage** : collez l'adresse du site dans le [débogueur de partage de Facebook](https://developers.facebook.com/tools/debug/) ou un aperçu de lien (WhatsApp, iMessage, LinkedIn) : l'image `og-image.png` doit apparaître.
+
 ## Mentor
 
 Bouton en bas à droite, **Ctrl/⌘ J** ou **/**. Exemples : « Prépare-moi pour mon bac de SVT du 17 juin », « Crée 15 fiches sur la Révolution française », « Reformule mes cartes les plus oubliées », « Je n'ai que 10 minutes le mardi ». Chaque action laisse un reçu et peut être annulée d'un clic ; les suppressions demandent confirmation.

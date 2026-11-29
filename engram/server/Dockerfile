@@ -5,9 +5,10 @@ FROM node:22-alpine
 WORKDIR /app
 COPY server/package.json server/package-lock.json ./server/
 RUN cd server && npm ci --omit=dev
-COPY index.html dossier.html manifest.webmanifest sw.js ./
+COPY index.html dossier.html manifest.webmanifest sw.js og-image.png ./
 COPY icons ./icons
 COPY decouvrir ./decouvrir
+COPY legal ./legal
 COPY server/*.mjs ./server/
 # Comptes, synchronisation et secret des sessions vont dans /app/server/data : montez-y un volume pour les garder
 # (docker run -v engram-data:/app/server/data …).
